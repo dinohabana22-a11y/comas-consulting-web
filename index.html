@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comas Consulting - Seguro Médico para Extranjeros</title>
+<style>
+/* CSS Reset & Variables */
+:root {
+  --primary: #028391;
+  --bg-soft: #eef5f6;
+  --dark: #1d4f57;
+  --cta: #f85525;
+  --cta-hover: #d9481d;
+  --white: #ffffff;
+  --text-main: #334155;
+  --text-sec: #64748b;
+  --font: system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font); color: var(--text-main); line-height: 1.6; background: var(--white); overflow-x: hidden; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; height: auto; }
+
+/* Typography */
+h1, h2, h3, h4 { color: var(--dark); line-height: 1.2; }
+.text-center { text-align: center; }
+
+/* Layout */
+.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.grid { display: grid; gap: 2rem; }
+.flex { display: flex; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.section { padding: 5rem 0; }
+
+/* Buttons */
+.btn { display: inline-block; padding: 0.8rem 1.5rem; border-radius: 4px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; border: none; font-size: 1rem; }
+.btn-cta { background: var(--cta); color: var(--white); }
+.btn-cta:hover { background: var(--cta-hover); }
+.btn-outline { border: 2px solid var(--primary); color: var(--primary); background: transparent; }
+.btn-outline:hover { background: var(--primary); color: var(--white); }
+
+/* Header */
+header { position: sticky; top: 0; background: var(--white); box-shadow: 0 2px 10px rgba(0,0,0,0.05); z-index: 100; padding: 1rem 0; }
+.logo img { height: 60px; object-fit: contain; }
+
+/* Hero */
+.hero { background: var(--dark); color: var(--white); padding: 6rem 0; }
+.hero h1 { color: var(--white); margin-bottom: 1rem; }
+.hero .line-1 { font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 800; display: block; }
+.hero .line-2 { font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 300; display: block; }
+.hero p { color: #80e5f0; font-size: 1.2rem; margin-bottom: 2rem; max-width: 600px; }
+
+/* Benefits */
+.benefits { background: var(--white); }
+.benefits h2 { font-size: 2.5rem; margin-bottom: 3rem; text-align: center; }
+.benefits-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.benefit-card { padding: 2rem; background: var(--white); box-shadow: 0 4px 20px rgba(0,0,0,0.05); border-radius: 8px; text-align: center; transition: transform 0.3s; }
+.benefit-card:hover { transform: translateY(-5px); }
+.benefit-icon { width: 48px; height: 48px; fill: var(--primary); margin-bottom: 1rem; display: inline-block; }
+.benefit-card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+
+/* Insurance Types */
+.insurance { background: var(--bg-soft); }
+.insurance h2 { font-size: 2.5rem; margin-bottom: 3rem; text-align: center; }
+.insurance-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.ins-card { background: var(--white); border: 2px solid var(--primary); border-top: 6px solid var(--primary); border-radius: 8px; padding: 2rem; transition: transform 0.3s, box-shadow 0.3s; position: relative; }
+.ins-card:hover { transform: translateY(-10px); box-shadow: 0 10px 30px rgba(2,131,145,0.15); }
+.ins-tag { position: absolute; top: -12px; left: 20px; background: var(--primary); color: var(--white); font-size: 0.8rem; padding: 2px 10px; border-radius: 12px; font-weight: 600; }
+.ins-card h3 { font-size: 1.5rem; margin-bottom: 1rem; margin-top: 0.5rem; }
+.ins-card p { color: var(--text-sec); margin-bottom: 1.5rem; }
+.ins-link { color: var(--primary); font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem; }
+.ins-link svg { width: 20px; height: 20px; fill: currentColor; }
+
+/* Trust */
+.trust { background: var(--primary); color: var(--white); text-align: center; }
+.trust-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.trust-stat { font-size: 3rem; font-weight: 800; margin-bottom: 0.5rem; display: block; }
+.trust-desc { font-size: 1.1rem; font-weight: 300; }
+
+/* Contact */
+.contact { background: var(--white); }
+.contact-card { background: var(--white); border-top: 6px solid var(--primary); border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); padding: 3rem; max-width: 800px; margin: 0 auto; }
+.contact-card h2 { font-size: 2.5rem; margin-bottom: 2rem; text-align: center; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+@media (max-width: 768px) { .form-grid { grid-template-columns: 1fr; } }
+.form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+.form-group.full { grid-column: 1 / -1; }
+.form-control { padding: 0.8rem; border: 1px solid #cbd5e1; border-radius: 4px; font-family: var(--font); font-size: 1rem; }
+.form-control:focus { outline: none; border-color: var(--primary); }
+.checkbox-group { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.9rem; color: var(--text-sec); }
+.success-msg { display: none; text-align: center; padding: 3rem 0; }
+.success-icon { width: 64px; height: 64px; fill: var(--primary); margin-bottom: 1rem; display: inline-block; }
+
+/* Footer */
+.footer { background: var(--dark); color: #cbd5e1; padding: 4rem 0 2rem; }
+.footer-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin-bottom: 3rem; }
+.footer h4 { color: var(--white); font-size: 1.2rem; margin-bottom: 1.5rem; }
+.footer ul li { margin-bottom: 0.8rem; }
+.footer-bottom { text-align: center; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.9rem; }
+
+/* Voice Assistant */
+.voice-btn { position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; border-radius: 50%; background: var(--cta); color: var(--white); border: none; cursor: pointer; box-shadow: 0 4px 15px rgba(248,85,37,0.4); display: flex; align-items: center; justify-content: center; z-index: 1000; transition: transform 0.3s; }
+.voice-btn:hover { transform: scale(1.05); }
+.voice-btn svg { width: 28px; height: 28px; fill: currentColor; }
+.voice-btn.listening { animation: pulse 1.5s infinite; background: #e04010; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(248,85,37,0.7); } 70% { box-shadow: 0 0 0 20px rgba(248,85,37,0); } 100% { box-shadow: 0 0 0 0 rgba(248,85,37,0); } }
+.voice-tooltip { position: absolute; right: 75px; top: 50%; transform: translateY(-50%); background: var(--dark); color: var(--white); padding: 0.5rem 1rem; border-radius: 4px; font-size: 0.9rem; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.voice-btn:hover .voice-tooltip, .voice-btn.active .voice-tooltip { opacity: 1; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container flex items-center justify-between">
+    <div class="logo">
+      <img src="logo-comas.png.png" alt="Comas Consulting Logo" onerror="this.outerHTML='<h2 style=\'color:var(--primary);margin:0;\'>Comas Consulting</h2>'">
+    </div>
+    <a href="#contacto" class="btn btn-outline">Contacto</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>
+      <span class="line-1">Seguro médico obligatorio</span>
+      <span class="line-2">para tu visado o residencia en España</span>
+    </h1>
+    <p>Asesoramiento personalizado como agencia colaboradora especializada.</p>
+    <a href="#contacto" class="btn btn-cta">Solicitar información</a>
+  </div>
+</section>
+
+<section class="section benefits">
+  <div class="container">
+    <h2>Protección legal integral</h2>
+    <div class="grid benefits-grid">
+      <div class="benefit-card">
+        <svg class="benefit-icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        <h3>Sin copagos</h3>
+      </div>
+      <div class="benefit-card">
+        <svg class="benefit-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <h3>Cobertura completa</h3>
+      </div>
+      <div class="benefit-card">
+        <svg class="benefit-icon" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        <h3>Certificado válido</h3>
+      </div>
+      <div class="benefit-card">
+        <svg class="benefit-icon" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+        <h3>Emisión rápida</h3>
+      </div>
+      <div class="benefit-card">
+        <svg class="benefit-icon" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        <h3>Atención humana</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section insurance">
+  <div class="container">
+    <h2>Tipos de seguro para extranjeros</h2>
+    <div class="grid insurance-grid">
+      <div class="ins-card">
+        <span class="ins-tag">Estudiantes</span>
+        <h3>Salud Estudiantes</h3>
+        <p>Seguro médico completo sin copagos ni carencias, ideal para visado de estudios.</p>
+        <a href="#contacto" class="ins-link">Solicitar propuesta <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="ins-card">
+        <span class="ins-tag">Residentes</span>
+        <h3>Salud Residentes</h3>
+        <p>Cobertura integral para permisos de residencia no lucrativa y golden visa.</p>
+        <a href="#contacto" class="ins-link">Solicitar propuesta <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="ins-card">
+        <span class="ins-tag">Trabajo</span>
+        <h3>Búsqueda de Empleo</h3>
+        <p>Pólizas adaptadas para visados de búsqueda de empleo o arraigo.</p>
+        <a href="#contacto" class="ins-link">Solicitar propuesta <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="ins-card">
+        <span class="ins-tag">Familia</span>
+        <h3>Reagrupación Familiar</h3>
+        <p>Seguros médicos que cumplen los requisitos para traer a tus familiares.</p>
+        <a href="#contacto" class="ins-link">Solicitar propuesta <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="ins-card">
+        <span class="ins-tag">Global</span>
+        <h3>Seguro Internacional</h3>
+        <p>Cobertura médica con repatriación y asistencia en viajes internacionales.</p>
+        <a href="#contacto" class="ins-link">Solicitar propuesta <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="ins-card">
+        <span class="ins-tag">Exclusivo</span>
+        <h3>Opciones Premium</h3>
+        <p>Acceso a las mejores clínicas privadas con coberturas extendidas y dentales.</p>
+        <a href="#contacto" class="ins-link">Solicitar propuesta <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section trust">
+  <div class="container">
+    <div class="grid trust-grid">
+      <div>
+        <span class="trust-stat">Líderes</span>
+        <span class="trust-desc">Aseguradoras de primer nivel</span>
+      </div>
+      <div>
+        <span class="trust-stat">100%</span>
+        <span class="trust-desc">Aceptación en Consulados</span>
+      </div>
+      <div>
+        <span class="trust-stat">+40k</span>
+        <span class="trust-desc">Profesionales médicos</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="section contact">
+  <div class="container">
+    <div class="contact-card">
+      <div id="form-container">
+        <h2>Solicita tu propuesta</h2>
+        <form id="contact-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="name">Nombre completo</label>
+              <input type="text" id="name" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Teléfono</label>
+              <input type="tel" id="phone" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="country">País de origen</label>
+              <input type="text" id="country" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="type">Tipo de Seguro</label>
+              <select id="type" class="form-control" required>
+                <option value="">Selecciona una opción</option>
+                <option value="students">Salud Estudiantes</option>
+                <option value="residents">Salud Residentes</option>
+                <option value="job">Búsqueda de Empleo</option>
+                <option value="family">Reagrupación Familiar</option>
+                <option value="international">Seguro Internacional</option>
+                <option value="premium">Opciones Premium</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="date">Fecha de llegada a España</label>
+              <input type="date" id="date" class="form-control" required>
+            </div>
+            <div class="form-group full checkbox-group">
+              <input type="checkbox" id="privacy" required>
+              <label for="privacy">Acepto la política de privacidad y el tratamiento de mis datos para recibir la propuesta.</label>
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-cta" style="width: 100%; font-size: 1.1rem; padding: 1rem;">Enviar Solicitud</button>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div id="success-message" class="success-msg">
+        <svg class="success-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        <h2>¡Solicitud Recibida!</h2>
+        <p>Nos pondremos en contacto contigo muy pronto con tu propuesta personalizada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="grid footer-grid">
+      <div>
+        <h4>Comas Consulting</h4>
+        <p style="margin-bottom: 1rem;">Agencia colaboradora especializada en seguros médicos obligatorios para extranjeros en España.</p>
+      </div>
+      <div>
+        <h4>Contacto y Asistencia</h4>
+        <ul>
+          <li>Email: info@comasconsulting.com</li>
+          <li>Teléfono: +34 900 000 000</li>
+          <li>Horario: L-V 9:00 - 18:00</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Información Legal</h4>
+        <ul>
+          <li><a href="#">Aviso Legal</a></li>
+          <li><a href="#">Política de Privacidad</a></li>
+          <li><a href="#">Política de Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year"></span> Comas Consulting. Todos los derechos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<button id="voice-btn" class="voice-btn" aria-label="Asistente de voz">
+  <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg>
+  <span id="voice-tooltip" class="voice-tooltip">Asistente IA</span>
+</button>
+
+<script type="importmap">
+  {
+    "imports": {
+      "@google/genai": "https://esm.sh/@google/genai@0.1.2"
+    }
+  }
+</script>
+<script type="module">
+import { GoogleGenAI, Modality } from "@google/genai";
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+document.getElementById('contact-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  document.getElementById('form-container').style.display = 'none';
+  document.getElementById('success-message').style.display = 'block';
+});
+
+const voiceBtn = document.getElementById('voice-btn');
+const tooltip = document.getElementById('voice-tooltip');
+
+let session = null;
+let audioCtx = null;
+let isLiveActive = false;
+let mediaStream = null;
+let workletNode = null;
+let playbackCtx = null;
+let nextPlayTime = 0;
+
+const systemInstructionText = `Eres un asistente virtual de Comas Consulting, agencia de seguros médicos para extranjeros en España. 
+Tu tarea es la atención al cliente. 
+Contexto de la web:
+- Seguros para visados y residencia (Salud Estudiantes, Salud Residentes, Búsqueda de Empleo, Reagrupación Familiar, Internacional, Premium).
+- Beneficios: Sin copagos, cobertura completa, certificado válido, emisión rápida, atención humana.
+- Confianza: Aseguradoras líderes, 100% aceptación en consulados, +40k profesionales médicos.
+Responde de forma natural, conversacional, empática y ultra-breve (1-2 frases). No uses listas ni markdown. Si el usuario quiere contratar o saber precios exactos, invítalo a rellenar el formulario de contacto en la web.`;
+
+async function toggleLiveAssistant() {
+  if (isLiveActive) {
+    stopLiveAssistant();
+    return;
+  }
+  
+  try {
+    tooltip.textContent = 'Conectando...';
+    voiceBtn.classList.add('active');
+    
+    let apiKey = 'API_KEY_AQUI';
+    try {
+        if (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_GEMINI_API_KEY) {
+            apiKey = import.meta.env.VITE_GEMINI_API_KEY;
+        }
+    } catch (e) {}
+    try {
+        if (typeof process !== 'undefined' && process.env && process.env.GEMINI_API_KEY) {
+            apiKey = process.env.GEMINI_API_KEY;
+        }
+    } catch (e) {}
+
+    const ai = new GoogleGenAI({ apiKey: apiKey });
+    
+    // 1. Obtener micrófono
+    mediaStream = await navigator.mediaDevices.getUserMedia({ audio: { sampleRate: 16000, channelCount: 1 } });
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 16000 });
+    
+    // 2. Configurar AudioWorklet para capturar PCM
+    const workletCode = `
+    class PCMProcessor extends AudioWorkletProcessor {
+        constructor() {
+            super();
+            this.buffer = new Int16Array(4096);
+            this.offset = 0;
+            this.lastLog = 0;
+        }
+        process(inputs, outputs, parameters) {
+            const input = inputs[0];
+            if (input && input.length > 0) {
+                const channelData = input[0];
+                let maxVal = 0;
+                for (let i = 0; i < channelData.length; i++) {
+                    let s = Math.max(-1, Math.min(1, channelData[i]));
+                    if (Math.abs(s) > maxVal) maxVal = Math.abs(s);
+                    this.buffer[this.offset++] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+                    if (this.offset >= this.buffer.length) {
+                        const copy = new Int16Array(this.buffer);
+                        this.port.postMessage({ type: 'audio', buffer: copy.buffer, maxVal: maxVal }, [copy.buffer]);
+                        this.offset = 0;
+                        maxVal = 0;
+                    }
+                }
+            }
+            return true;
+        }
+    }
+    registerProcessor('pcm-processor', PCMProcessor);
+    `;
+    const blob = new Blob([workletCode], { type: 'application/javascript' });
+    const workletUrl = URL.createObjectURL(blob);
+    await audioCtx.audioWorklet.addModule(workletUrl);
+    
+    const source = audioCtx.createMediaStreamSource(mediaStream);
+    workletNode = new AudioWorkletNode(audioCtx, 'pcm-processor');
+    source.connect(workletNode);
+    workletNode.connect(audioCtx.destination); 
+    
+    // 3. Conectar a Gemini Live usando el SDK oficial
+    const sessionPromise = ai.live.connect({
+        model: "gemini-3.1-flash-live-preview",
+        config: {
+            responseModalities: [Modality.AUDIO],
+            speechConfig: {
+                voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } }
+            },
+            systemInstruction: systemInstructionText
+        },
+        callbacks: {
+            onopen: () => {
+                isLiveActive = true;
+                voiceBtn.classList.add('listening');
+                tooltip.textContent = 'Asistente conectado (Habla ahora)';
+                
+                // Enviar saludo inicial
+                sessionPromise.then(s => {
+                    session = s;
+                    s.sendRealtimeInput({ text: "Hola, acabo de entrar a la web. Preséntate brevemente en una frase." });
+                });
+                
+                // Enviar audio del micrófono
+                workletNode.port.onmessage = (e) => {
+                    if (!isLiveActive || !session) return;
+                    if (e.data.type === 'audio') {
+                        if (e.data.maxVal > 0.01) {
+                            console.log("Audio detectado, maxVal:", e.data.maxVal);
+                        }
+                        try {
+                            const pcm16 = new Int16Array(e.data.buffer);
+                            const buffer = new ArrayBuffer(pcm16.length * 2);
+                            const view = new DataView(buffer);
+                            for (let i = 0; i < pcm16.length; i++) {
+                                view.setInt16(i * 2, pcm16[i], true);
+                            }
+                            let binary = '';
+                            const bytes = new Uint8Array(buffer);
+                            for (let i = 0; i < bytes.byteLength; i++) {
+                                binary += String.fromCharCode(bytes[i]);
+                            }
+                            const base64 = window.btoa(binary);
+                            
+                            session.sendRealtimeInput({
+                                audio: { mimeType: "audio/pcm;rate=16000", data: base64 }
+                            });
+                        } catch (err) {
+                            console.error("Error sending audio:", err);
+                        }
+                    }
+                };
+            },
+            onmessage: (message) => {
+                console.log("Received message from Gemini:", message);
+                if (message.serverContent && message.serverContent.modelTurn) {
+                    const parts = message.serverContent.modelTurn.parts;
+                    for (const part of parts) {
+                        if (part.inlineData && part.inlineData.data) {
+                            playAudioChunk(part.inlineData.data);
+                        }
+                    }
+                }
+                if (message.serverContent && message.serverContent.interrupted) {
+                    if (playbackCtx) {
+                        playbackCtx.close();
+                        playbackCtx = null;
+                        nextPlayTime = 0;
+                    }
+                }
+            },
+            onclose: () => {
+                stopLiveAssistant();
+            },
+            onerror: (err) => {
+                console.error("Gemini Live Error:", err);
+                tooltip.textContent = 'Error de conexión';
+                stopLiveAssistant();
+            }
+        }
+    });
+    
+  } catch (err) {
+      console.error("Error al iniciar Gemini Live:", err);
+      tooltip.textContent = 'Error de micrófono/conexión';
+      setTimeout(stopLiveAssistant, 3000);
+  }
+}
+
+function playAudioChunk(base64Data) {
+  if (!playbackCtx) {
+      playbackCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 24000 });
+  }
+  if (playbackCtx.state === 'suspended') {
+      playbackCtx.resume();
+  }
+  
+  const binaryString = window.atob(base64Data);
+  const len = binaryString.length;
+  const bytes = new Int16Array(len / 2);
+  for (let i = 0; i < len; i += 2) {
+      const byte1 = binaryString.charCodeAt(i);
+      const byte2 = binaryString.charCodeAt(i + 1);
+      let sign = byte2 & 0x80 ? -1 : 1;
+      let val = ((byte2 & 0x7F) << 8) | byte1;
+      if (sign === -1) val = -((~val & 0x7FFF) + 1);
+      bytes[i / 2] = val;
+  }
+  
+  const float32 = new Float32Array(bytes.length);
+  for (let i = 0; i < bytes.length; i++) {
+      float32[i] = bytes[i] / 32768.0;
+  }
+  
+  const buffer = playbackCtx.createBuffer(1, float32.length, 24000);
+  buffer.getChannelData(0).set(float32);
+  
+  const source = playbackCtx.createBufferSource();
+  source.buffer = buffer;
+  source.connect(playbackCtx.destination);
+  
+  if (nextPlayTime < playbackCtx.currentTime) {
+      nextPlayTime = playbackCtx.currentTime + 0.05;
+  }
+  source.start(nextPlayTime);
+  nextPlayTime += buffer.duration;
+}
+
+function stopLiveAssistant() {
+  isLiveActive = false;
+  const btn = document.getElementById('voice-btn');
+  const tt = document.getElementById('voice-tooltip');
+  if(btn) {
+      btn.classList.remove('listening');
+      btn.classList.remove('active');
+  }
+  if(tt) tt.textContent = 'Asistente IA';
+  
+  if (session) {
+      session = null;
+  }
+  if (mediaStream) {
+      mediaStream.getTracks().forEach(t => t.stop());
+      mediaStream = null;
+  }
+  if (audioCtx) {
+      audioCtx.close();
+      audioCtx = null;
+  }
+  if (playbackCtx) {
+      playbackCtx.close();
+      playbackCtx = null;
+      nextPlayTime = 0;
+  }
+}
+
+document.getElementById('voice-btn').addEventListener('click', toggleLiveAssistant);
+</script>
+</body>
+</html>

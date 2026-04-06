@@ -1,0 +1,7 @@
+{
+  "name": "Comas Consulting - Seguros Médicos",
+  "description": "Landing page estática para Comas Consulting con asistente de voz Gemini.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
